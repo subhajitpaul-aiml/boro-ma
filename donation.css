@@ -1,0 +1,677 @@
+/* ==========================================================================
+   Boro Maa Naihati — Donation & Contribution Section Styles
+   Palette: Deep Maroon (#2A0B12), Dark Red (#6B101A), Golden (#D4A64F),
+            Saffron (#E9A23B), Black (#12090B), Cream (#FFF5EA)
+   ========================================================================== */
+
+.section-donation {
+  --don-maroon: #2A0B12;
+  --don-red: #6B101A;
+  --don-gold: #D4A64F;
+  --don-saffron: #E9A23B;
+  --don-black: #12090B;
+  --don-cream: #FFF5EA;
+  --don-border: rgba(212, 166, 79, 0.3);
+  --don-border-strong: rgba(233, 162, 59, 0.58);
+
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(107, 16, 26, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(233, 162, 59, 0.12) 0%, transparent 45%),
+    linear-gradient(180deg, #1b060b 0%, var(--don-black) 52%, var(--don-maroon) 100%);
+}
+
+/* Traditional Indian motif-inspired subtle lattice & lotus backdrop */
+.section-donation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 24px 24px, rgba(212, 166, 79, 0.06) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 0 0, rgba(233, 162, 59, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.section-donation .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Two-Column Main Layout */
+.donation-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* ==========================================================================
+   LEFT COLUMN: Contribution Information
+   ========================================================================== */
+.donation-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.donation-header-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.donation-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(107, 16, 26, 0.5);
+  border: 1px solid var(--don-border);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--don-saffron);
+}
+
+.donation-title-bn {
+  font-family: var(--font-bn-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.18;
+  background: linear-gradient(125deg, #fff5ea 0%, #f5d68a 42%, var(--don-gold) 74%, var(--don-saffron) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(212, 166, 79, 0.22));
+}
+
+.donation-title-en {
+  font-family: var(--font-en-display);
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  font-weight: 700;
+  color: var(--don-cream);
+  line-height: 1.3;
+}
+
+.donation-lead {
+  color: #dccbc2;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.donation-auth-note {
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: rgba(233, 162, 59, 0.08);
+  border: 1px dashed var(--don-border-strong);
+  font-size: 0.85rem;
+  color: #f4d39c;
+}
+
+/* Four Contribution Feature Cards */
+.contribution-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.pillar-card {
+  position: relative;
+  background: linear-gradient(155deg, rgba(42, 11, 18, 0.9), rgba(18, 9, 11, 0.94));
+  border: 1px solid var(--don-border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--don-border-strong);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55), 0 0 24px rgba(212, 166, 79, 0.12);
+}
+
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  color: var(--don-saffron);
+  background: linear-gradient(135deg, rgba(212, 166, 79, 0.2), rgba(107, 16, 26, 0.55));
+  border: 1px solid var(--don-border);
+}
+
+.pillar-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--don-cream);
+  margin-bottom: 6px;
+}
+
+.pillar-card p {
+  font-size: 0.86rem;
+  color: #cbb8b0;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: Premium Donation Form Card
+   ========================================================================== */
+.donation-form-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(42, 11, 18, 0.95) 0%, rgba(18, 9, 11, 0.98) 100%);
+  border: 1px solid var(--don-border-strong);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68), 0 0 42px rgba(212, 166, 79, 0.12);
+}
+
+.donation-form-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(90deg, var(--don-red), var(--don-saffron), var(--don-gold), var(--don-red));
+}
+
+.donation-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(212, 166, 79, 0.2);
+}
+
+.donation-card-head h3 {
+  font-family: var(--font-en-display);
+  font-size: 1.55rem;
+  color: var(--don-cream);
+  margin-bottom: 4px;
+}
+
+html[data-lang="bn"] .donation-card-head h3 {
+  font-family: var(--font-bn-display);
+}
+
+.donation-card-sub {
+  font-size: 0.88rem;
+  color: var(--don-saffron);
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.donation-status-badge {
+  flex-shrink: 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(233, 162, 59, 0.15);
+  border: 1px solid var(--don-border-strong);
+  color: #ffd591;
+}
+
+.amount-label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--don-gold);
+  margin-bottom: 10px;
+}
+
+.amount-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.amount-btn {
+  padding: 12px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--don-border);
+  background: rgba(18, 9, 11, 0.75);
+  color: var(--don-cream);
+  font-weight: 700;
+  font-size: 0.96rem;
+  transition: all 0.25s ease;
+}
+
+.amount-btn:hover {
+  border-color: var(--don-saffron);
+  background: rgba(107, 16, 26, 0.55);
+  transform: translateY(-2px);
+}
+
+.amount-btn.active {
+  background: linear-gradient(135deg, var(--don-gold), var(--don-saffron));
+  color: var(--don-black);
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(233, 162, 59, 0.35);
+}
+
+.donation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.don-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.don-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.don-field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--don-gold);
+}
+
+.don-required {
+  color: var(--don-saffron);
+}
+
+.don-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.don-currency-prefix {
+  position: absolute;
+  left: 14px;
+  color: var(--don-saffron);
+  font-weight: 700;
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.don-field input,
+.don-field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--don-border);
+  background: rgba(18, 9, 11, 0.82);
+  color: var(--don-cream);
+  font-family: inherit;
+  font-size: 0.94rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.don-field input.has-prefix {
+  padding-left: 32px;
+  font-weight: 700;
+}
+
+.don-field input:focus,
+.don-field textarea:focus {
+  outline: none;
+  border-color: var(--don-saffron);
+  box-shadow: 0 0 0 3px rgba(233, 162, 59, 0.16);
+}
+
+.don-field input[aria-invalid="true"],
+.don-field textarea[aria-invalid="true"] {
+  border-color: #ff6b6b;
+}
+
+.don-error {
+  min-height: 16px;
+  font-size: 0.78rem;
+  color: #ff9c9c;
+}
+
+.donation-blessing-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(107, 16, 26, 0.42), rgba(212, 166, 79, 0.1));
+  border: 1px solid var(--don-border);
+  color: var(--don-cream);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.blessing-icon {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  color: var(--don-saffron);
+}
+
+.btn-contribute {
+  width: 100%;
+  padding: 15px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f6d57a 0%, var(--don-gold) 45%, var(--don-saffron) 100%);
+  color: var(--don-black);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(212, 166, 79, 0.32);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.25s ease;
+}
+
+.btn-contribute:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(233, 162, 59, 0.44);
+}
+
+.btn-contribute:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(18, 9, 11, 0.25);
+  border-top-color: var(--don-black);
+  border-radius: 50%;
+  animation: donSpin 0.8s linear infinite;
+}
+
+/* Placeholder / Submission Notice Panel (Never fakes payment completion) */
+.donation-result-panel {
+  margin-top: 6px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(233, 162, 59, 0.1);
+  border: 1px solid var(--don-border-strong);
+  color: var(--don-cream);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.donation-result-panel h4 {
+  color: var(--don-saffron);
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+}
+
+.donation-result-summary {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--don-border);
+  font-size: 0.83rem;
+  color: #e4d4cc;
+}
+
+.wa-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wa-fallback-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+}
+
+/* ==========================================================================
+   LOWER GRID: Payment Options & Contribution Benefits
+   ========================================================================== */
+.donation-lower-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 28px;
+  margin-top: 34px;
+  align-items: stretch;
+}
+
+.payment-options-card,
+.benefits-info-card {
+  background: linear-gradient(160deg, rgba(42, 11, 18, 0.88), rgba(18, 9, 11, 0.96));
+  border: 1px solid var(--don-border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.payment-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.payment-head h3,
+.benefits-info-card h3 {
+  font-family: var(--font-en-display);
+  font-size: 1.28rem;
+  color: var(--don-gold);
+}
+
+html[data-lang="bn"] .payment-head h3,
+html[data-lang="bn"] .benefits-info-card h3 {
+  font-family: var(--font-bn-display);
+}
+
+.payment-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.payment-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--don-border);
+  background: rgba(18, 9, 11, 0.72);
+  color: #dccbc2;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.payment-tab.active {
+  background: linear-gradient(135deg, rgba(212, 166, 79, 0.26), rgba(233, 162, 59, 0.22));
+  border-color: var(--don-saffron);
+  color: var(--don-cream);
+}
+
+.payment-panel {
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(18, 9, 11, 0.72);
+  border: 1px solid rgba(212, 166, 79, 0.2);
+}
+
+.upi-layout {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  gap: 18px;
+  align-items: center;
+}
+
+.qr-placeholder-box {
+  width: 140px;
+  height: 140px;
+  border-radius: 14px;
+  border: 1.5px dashed var(--don-border-strong);
+  background: rgba(42, 11, 18, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  gap: 6px;
+  color: #f4d39c;
+  font-size: 0.75rem;
+}
+
+.payment-detail-list {
+  display: grid;
+  gap: 10px;
+}
+
+.payment-detail-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(212, 166, 79, 0.14);
+  font-size: 0.88rem;
+}
+
+.payment-detail-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.payment-detail-label {
+  color: #bfa9a0;
+}
+
+.payment-detail-value {
+  color: #ffd591;
+  font-weight: 600;
+  text-align: right;
+}
+
+.payment-warning-banner {
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: rgba(107, 16, 26, 0.45);
+  border: 1px solid rgba(233, 162, 59, 0.35);
+  font-size: 0.83rem;
+  color: #f7dfc2;
+}
+
+/* Benefits Card */
+.benefits-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.benefit-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(18, 9, 11, 0.62);
+  border: 1px solid rgba(212, 166, 79, 0.18);
+}
+
+.benefit-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: rgba(212, 166, 79, 0.14);
+  border: 1px solid var(--don-border);
+  color: var(--don-saffron);
+}
+
+.benefit-item h4 {
+  font-size: 0.96rem;
+  color: var(--don-cream);
+  margin-bottom: 3px;
+}
+
+.benefit-item p {
+  font-size: 0.85rem;
+  color: #cbb8b0;
+  line-height: 1.55;
+}
+
+.benefits-query-box {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(233, 162, 59, 0.08);
+  border: 1px dashed var(--don-border);
+  font-size: 0.84rem;
+  color: #f4d39c;
+}
+
+.benefits-query-box a {
+  color: var(--don-gold);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+@keyframes donSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .donation-grid,
+  .donation-lower-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .contribution-pillars,
+  .don-field-row,
+  .upi-layout {
+    grid-template-columns: 1fr;
+  }
+  .qr-placeholder-box {
+    margin-inline: auto;
+  }
+  .donation-form-card,
+  .payment-options-card,
+  .benefits-info-card {
+    padding: 22px;
+  }
+  .amount-presets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .payment-detail-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+  .payment-detail-value {
+    text-align: left;
+  }
+}
