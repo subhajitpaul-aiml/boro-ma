@@ -134,17 +134,18 @@
      Schedule Rendering
   -------------------------------------------------------------------------- */
   function renderSchedule() {
-    const grid = document.getElementById('scheduleGrid');
-    if (!grid || !Array.isArray(CONFIG.schedule)) return;
-    grid.innerHTML = '';
+    const tbody = document.getElementById('scheduleTableBody');
+    if (!tbody || !Array.isArray(CONFIG.schedule)) return;
+    tbody.innerHTML = '';
 
     CONFIG.schedule.forEach((item) => {
-      const card = createEl('article', 'schedule-card');
-      const timeBadge = createEl('span', 'schedule-time', pick(item, 'timeEn', 'timeBn'));
-      const title = createEl('h4', '', pick(item, 'titleEn', 'titleBn'));
-      const desc = createEl('p', '', pick(item, 'descEn', 'descBn'));
-      card.append(timeBadge, title, desc);
-      grid.appendChild(card);
+      const tr = document.createElement('tr');
+      const tdEvent = createEl('td', 'schedule-event-name', pick(item, 'titleEn', 'titleBn'));
+      const tdTiming = document.createElement('td');
+      tdTiming.appendChild(createEl('span', 'schedule-timing-badge', pick(item, 'timeEn', 'timeBn')));
+      const tdDesc = createEl('td', '', pick(item, 'descEn', 'descBn'));
+      tr.append(tdEvent, tdTiming, tdDesc);
+      tbody.appendChild(tr);
     });
   }
 
@@ -176,20 +177,19 @@
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', pick(photo, 'titleEn', 'titleBn'));
 
+      const thumbBox = createEl('div', 'gallery-thumb-box');
       const img = document.createElement('img');
       img.src = photo.src;
       img.alt = pick(photo, 'captionEn', 'captionBn');
       img.loading = 'lazy';
+      thumbBox.appendChild(img);
 
-      const zoom = createEl('span', 'zoom-badge', '⤢');
-      zoom.setAttribute('aria-hidden', 'true');
-
-      const overlay = createEl('div', 'gallery-overlay');
+      const caption = createEl('div', 'gallery-card-caption');
       const title = createEl('h3', '', pick(photo, 'titleEn', 'titleBn'));
       const cap = createEl('p', '', pick(photo, 'captionEn', 'captionBn'));
-      overlay.append(title, cap);
+      caption.append(title, cap);
 
-      card.append(img, zoom, overlay);
+      card.append(thumbBox, caption);
       card.addEventListener('click', () => openLightbox(idx));
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -587,7 +587,6 @@
 
   function initNavigation() {
     const header = document.getElementById('siteHeader');
-    const progress = document.getElementById('scrollProgress');
     const backToTop = document.getElementById('backToTop');
     const toggle = document.getElementById('navToggle');
     const drawer = document.getElementById('mobileDrawer');
@@ -598,12 +597,9 @@
 
     function onScroll() {
       const scrollY = window.scrollY || window.pageYOffset;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, (scrollY / docHeight) * 100) : 0;
 
-      if (progress) progress.style.width = `${pct}%`;
-      if (header) header.classList.toggle('scrolled', scrollY > 40);
-      if (backToTop) backToTop.classList.toggle('visible', scrollY > 500);
+      if (header) header.classList.toggle('scrolled', scrollY > 20);
+      if (backToTop) backToTop.classList.toggle('visible', scrollY > 450);
 
       // Scroll Spy
       let currentId = 'home';
@@ -643,7 +639,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Scroll Reveal & Subtle Hero Diya Embers
+     Gentle Scroll Fade-In Reveal
   -------------------------------------------------------------------------- */
   function initScrollReveal() {
     const items = document.querySelectorAll('.reveal');
@@ -659,67 +655,9 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     items.forEach((el) => observer.observe(el));
-  }
-
-  function initEmberCanvas() {
-    const canvas = document.getElementById('emberCanvas');
-    if (!canvas) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let width = 0;
-    let height = 0;
-    const embers = [];
-    const COUNT = 32;
-
-    function resize() {
-      width = canvas.width = canvas.offsetWidth;
-      height = canvas.height = canvas.offsetHeight;
-    }
-
-    function createEmber() {
-      return {
-        x: Math.random() * width,
-        y: height + Math.random() * 120,
-        r: 1 + Math.random() * 2.2,
-        speedY: 0.25 + Math.random() * 0.55,
-        driftX: (Math.random() - 0.5) * 0.35,
-        alpha: 0.25 + Math.random() * 0.55
-      };
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-    for (let i = 0; i < COUNT; i++) {
-      const e = createEmber();
-      e.y = Math.random() * height;
-      embers.push(e);
-    }
-
-    function tick() {
-      ctx.clearRect(0, 0, width, height);
-      embers.forEach((e) => {
-        e.y -= e.speedY;
-        e.x += e.driftX;
-        if (e.y < -10) {
-          Object.assign(e, createEmber());
-        }
-        ctx.beginPath();
-        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 200, 96, ${e.alpha})`;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = 'rgba(255, 112, 31, 0.8)';
-        ctx.fill();
-      });
-      requestAnimationFrame(tick);
-    }
-
-    tick();
   }
 
   /* --------------------------------------------------------------------------
@@ -733,7 +671,6 @@
     initUpdatesFilter();
     initWishForm();
     initScrollReveal();
-    initEmberCanvas();
 
     applyLanguage(state.lang);
     setInterval(updateCountdown, 1000);

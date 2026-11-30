@@ -138,7 +138,7 @@ window.SITE_CONFIG = {
     }
   ],
 
-  // Photo Gallery Items
+  // Photo Gallery Items (Authentic Photographs of Boro Maa & Naihati Celebrations)
   photos: [
     {
       id: "p1",
@@ -146,53 +146,53 @@ window.SITE_CONFIG = {
       src: "assets/images/hero-boromaa.webp",
       titleEn: "Sri Sri Boro Maa — Naihati Temple",
       titleBn: "শ্রীশ্রী বড়োমা — নৈহাটি মন্দির",
-      captionEn: "Boro Maa Kali seated beneath the ornate silver arch adorned with golden mukut, pink silk saree, and fresh red hibiscus garlands.",
-      captionBn: "রৌপ্য চালচিত্রের নিচে স্বর্ণমুকুট, গোলাপি বেনারসি ও রক্তজবার মালায় সজ্জিত নৈহাটির শ্রীশ্রী বড়োমা।"
+      captionEn: "Boro Maa Kali at the Naihati temple beneath the ornate silver arch, adorned with golden mukut and fresh red hibiscus garlands.",
+      captionBn: "নৈহাটি মন্দিরে রৌপ্য চালচিত্রের নিচে স্বর্ণমুকুট ও রক্তজবার মালায় সজ্জিত শ্রীশ্রী বড়োমা।"
     },
     {
       id: "p2",
       category: "idol",
-      src: "assets/images/about-sanctuary.jpg",
-      titleEn: "Sacred Altar & Panchapradip",
-      titleBn: "পবিত্র গর্ভগৃহ ও পঞ্চপ্রদীপ",
-      captionEn: "Glowing brass oil lamps, fresh red hibiscus flowers, and vermilion offerings inside the sanctuary.",
-      captionBn: "গর্ভগৃহে প্রজ্বলিত পিতলের প্রদীপ, রক্তজবা ফুল ও সিঁদুরের পবিত্র পূজা আয়োজন।"
+      src: "assets/images/real-boromaa-2022.jpg",
+      titleEn: "Annual 21–22 ft Boro Maa Clay Idol",
+      titleBn: "বাৎসরিক ২১–২২ ফুট মৃন্ময়ী বড়োমা প্রতিমা",
+      captionEn: "The towering clay idol of Boro Maa during Dipannwita Kali Puja in Naihati (Photo: Melanomia, CC0 via Wikimedia Commons).",
+      captionBn: "দীপান্বিতা কালী পূজায় নৈহাটির বিশালকায় মৃন্ময়ী বড়োমা প্রতিমা (আলোকচিত্র: Melanomia, CC0)।"
     },
     {
       id: "p3",
-      category: "celebration",
-      src: "assets/images/gallery-aroti.jpg",
-      titleEn: "Sandhya Arati & Dhunuchi Offering",
-      titleBn: "সন্ধ্যা আরতি ও ধুনুচি নিবেদন",
-      captionEn: "Sacred aromatic smoke and rhythmic drumbeats filling the temple courtyard during evening Arati.",
-      captionBn: "সন্ধ্যারতির পবিত্র ধুনোর সুবাস ও প্রদীপের আলোয় ভক্তিময় পরিবেশ।"
+      category: "idol",
+      src: "assets/images/real-naihati-boromaa.jpg",
+      titleEn: "Close View of Boro Maa Kali",
+      titleBn: "বড়োমা কালীর মুখমণ্ডল ও অলংকার",
+      captionEn: "Traditional Shyama Puja adornment of Boro Maa Kali in Naihati (Photo: Dani Jodipa, CC BY 4.0 via Wikimedia Commons).",
+      captionBn: "ঐতিহ্যবাহী স্বর্ণ ও রৌপ্যালঙ্কারে সজ্জিত নৈহাটির বড়োমা (আলোকচিত্র: Dani Jodipa, CC BY 4.0)।"
     },
     {
       id: "p4",
       category: "decorations",
-      src: "assets/images/gallery-festival-lights.jpg",
-      titleEn: "Illuminated Festival Facade",
-      titleBn: "উৎসবের আলোকসজ্জা ও তোরণ",
-      captionEn: "Traditional crimson drapes, marigold garlands, and warm golden lights welcoming pilgrims to Naihati.",
-      captionBn: "লাল-সোনালী আলোকসজ্জা ও গাঁদা ফুলের মালায় সজ্জিত উৎসবমুখর মন্দির প্রাঙ্গণ।"
+      src: "assets/images/real-baromaa-idol.jpg",
+      titleEn: "Boro Maa Temple Entrance, Naihati",
+      titleBn: "নৈহাটি বড়োমা মন্দিরের প্রবেশদ্বার",
+      captionEn: "Temple facade bearing the famous motto 'Dharmo hok jar jar, Boro Maa sobar' (Photo: Girl with hashtags, CC BY-SA 4.0 via Wikimedia Commons).",
+      captionBn: "'ধর্ম হোক যার যার, বড়মা সবার' — নৈহাটি মন্দিরের প্রবেশদ্বার (আলোকচিত্র: Wikimedia Commons, CC BY-SA 4.0)।"
     },
     {
       id: "p5",
-      category: "decorations",
-      src: "assets/images/gallery-decorations.jpg",
-      titleEn: "Jaba Garland & Sacred Offerings",
-      titleBn: "রক্তজবা মালা ও পূজার নৈবেদ্য",
-      captionEn: "Hand-woven garlands of crimson hibiscus and marigold offered with devotion at Maa's feet.",
-      captionBn: "মায়ের চরণে নিবেদিত রক্তজবা ও গাঁদার মালা, প্রদীপ এবং চন্দন-সিঁদুর।"
+      category: "celebration",
+      src: "assets/images/real-centenary-1.jpg",
+      titleEn: "Centenary Kali Puja Illumination",
+      titleBn: "শতবর্ষের কালী পূজা ও আলোকসজ্জা",
+      captionEn: "Night celebration and temple lighting during the centenary year of Boro Maa Puja in Naihati (Photo: Saradindu Bhattacharya, CC BY-SA 4.0).",
+      captionBn: "নৈহাটি বড়োমা পূজার শতবর্ষ উদযাপনের আলোকসজ্জা (আলোকচিত্র: শরদিন্দু ভট্টাচার্য্য, CC BY-SA 4.0)।"
     },
     {
       id: "p6",
       category: "devotees",
-      src: "assets/images/gallery-devotees.jpg",
-      titleEn: "Devotees in Evening Prayer",
-      titleBn: "ভক্তদের প্রদীপ প্রজ্বলন ও প্রার্থনা",
-      captionEn: "Countless devotees offering earthen diyas and heartfelt prayers with the chant of 'Joy Boro Maa'.",
-      captionBn: "হাতে মাটির প্রদীপ নিয়ে 'জয় বড়োমা' ধ্বনিতে ভক্তদের একাগ্র প্রার্থনা।"
+      src: "assets/images/real-boroma-rituals.jpg",
+      titleEn: "Devotees Offering Dandavat Prayers",
+      titleBn: "ভক্তদের দণ্ডী কাটা ও প্রার্থনা",
+      captionEn: "Devotees performing traditional Dandavat prayers before Maa Kali in Naihati (Photo: Biswas Dipayan, CC BY 4.0 via Wikimedia Commons).",
+      captionBn: "বড়োমার প্রাঙ্গণে ভক্তদের ভক্তিপূর্ণ দণ্ডী ও প্রার্থনা (আলোকচিত্র: Biswas Dipayan, CC BY 4.0)।"
     }
   ],
 
@@ -200,7 +200,7 @@ window.SITE_CONFIG = {
   videos: [
     {
       id: "v1",
-      poster: "assets/images/gallery-aroti.jpg",
+      poster: "assets/images/real-centenary-1.jpg",
       duration: "Editable Clip",
       youtubeId: "",
       titleEn: "Dipannwita Sandhya Arati & Maha Puja Highlights",
@@ -210,7 +210,7 @@ window.SITE_CONFIG = {
     },
     {
       id: "v2",
-      poster: "assets/images/gallery-festival-lights.jpg",
+      poster: "assets/images/real-boromaa-2022.jpg",
       duration: "Editable Clip",
       youtubeId: "",
       titleEn: "Naihati Kali Puja Illumination & Procession Heritage",
@@ -220,7 +220,7 @@ window.SITE_CONFIG = {
     },
     {
       id: "v3",
-      poster: "assets/images/about-sanctuary.jpg",
+      poster: "assets/images/real-baromaa-idol.jpg",
       duration: "Editable Clip",
       youtubeId: "",
       titleEn: "Centenary Legacy: From 1923 to Today",
